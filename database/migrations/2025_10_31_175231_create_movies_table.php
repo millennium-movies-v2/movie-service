@@ -19,7 +19,7 @@ return new class extends Migration
             $table->date('release_date');
             $table->integer('duration');
             $table->foreignIdFor(Director::class)->constrained()->restrictOnDelete();
-            $table->decimal('rating',3,1);
+            $table->decimal('rating', 3, 1);
             $table->longText('synopsis');
             $table->timestamps();
         });
