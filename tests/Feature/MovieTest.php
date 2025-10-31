@@ -23,19 +23,9 @@ class MovieTest extends TestCase
     {
         $movie = Movie::factory()
             ->for(Director::factory())
-            ->create([
-                'title' => 'Inception',
-                'release_date' => '2010-07-16',
-                'duration' => 148,
-                'rating' => 8.8,
-                'description' => 'A mind-bending thriller...',
-                'synopsis' => 'Dom Cobb is a skilled thief...',
-            ]);
+            ->create();
 
-        $genres = Genre::factory()->count(2)->createMany([
-            ['name' => 'Sci-Fi'],
-            ['name' => 'Thriller'],
-        ]);
+        $genres = Genre::factory()->count(2)->create();
 
         $movie->genres()->attach($genres->pluck('id'));
 
