@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\MovieResource;
+use App\Models\Movie;
 use Illuminate\Http\JsonResponse;
 
 class MovieController extends Controller
@@ -9,8 +11,11 @@ class MovieController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(): JsonResponse
+    public function index(): \Illuminate\Http\Resources\Json\AnonymousResourceCollection
     {
-        return response()->json();
+        $movies = Movie::with(['director', 'genres'])->paginate(10);
+
+        return MovieResource::collection($movies);
     }
+
 }
