@@ -8,12 +8,9 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class MovieController extends Controller
 {
-
     public function __construct(
         protected MovieService $movieService
-    )
-    {
-    }
+    ) {}
 
     /**
      * Display a listing of the resource.
@@ -24,5 +21,4 @@ class MovieController extends Controller
 
         return MovieResource::collection($movies);
     }
-
 }

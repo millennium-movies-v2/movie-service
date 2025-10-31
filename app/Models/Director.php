@@ -21,5 +21,4 @@ class Director extends Model
     {
         return $this->hasMany(Movie::class);
     }
-
 }

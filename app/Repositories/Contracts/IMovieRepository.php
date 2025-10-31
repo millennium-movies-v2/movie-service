@@ -1,9 +1,10 @@
 <?php
+
 namespace App\Repositories\Contracts;
 
 use Illuminate\Support\Collection;
 
 interface IMovieRepository
 {
-        function getAll(): Collection;
+    public function getAll(): Collection;
 }

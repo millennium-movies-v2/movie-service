@@ -25,7 +25,7 @@ class MovieResource extends JsonResource
                 'forename' => $this->director->forename,
                 'surname' => $this->director->surname,
             ],
-            'genres' => $this->genres->map(fn($genre) => [
+            'genres' => $this->genres->map(fn ($genre) => [
                 'id' => $genre->id,
                 'name' => $genre->name,
             ]),

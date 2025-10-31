@@ -12,6 +12,7 @@ use Tests\TestCase;
 class MovieTest extends TestCase
 {
     use RefreshDatabase,WithFaker;
+
     public function test_that_a_successful_get_movies_returns_200_status_code(): void
     {
         $response = $this->get('/movies');
@@ -32,29 +33,29 @@ class MovieTest extends TestCase
         $response = $this->getJson('/movies');
 
         $response->assertJsonStructure([
-                'data' => [
-                    '*' => [
+            'data' => [
+                '*' => [
+                    'id',
+                    'title',
+                    'description',
+                    'release_date',
+                    'duration',
+                    'rating',
+                    'synopsis',
+                    'director' => [
                         'id',
-                        'title',
-                        'description',
-                        'release_date',
-                        'duration',
-                        'rating',
-                        'synopsis',
-                        'director' => [
+                        'forename',
+                        'surname',
+                    ],
+                    'genres' => [
+                        '*' => [
                             'id',
-                            'forename',
-                            'surname',
+                            'name',
                         ],
-                        'genres' => [
-                            '*' => [
-                                'id',
-                                'name',
-                            ]
-                        ]
-                    ]
-                ]
-            ]);
+                    ],
+                ],
+            ],
+        ]);
     }
 
     public function test_that_get_movies_returns_empty_array_when_there_no_movies_in_the_database()
@@ -62,8 +63,7 @@ class MovieTest extends TestCase
         $response = $this->getJson('/movies');
 
         $response->assertJsonStructure([
-            'data' => []
+            'data' => [],
         ]);
     }
-
 }

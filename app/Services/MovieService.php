@@ -9,9 +9,7 @@ class MovieService
 {
     public function __construct(
         protected IMovieRepository $movieRepository
-    )
-    {
-    }
+    ) {}
 
     public function listMovies(): Collection
     {

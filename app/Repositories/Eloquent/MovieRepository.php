@@ -12,6 +12,7 @@ class MovieRepository implements IMovieRepository
         'director',
         'genres',
     ];
+
     public function getAll(): Collection
     {
         return Movie::query()->with($this->relationships)->get();
