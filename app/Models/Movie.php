@@ -5,6 +5,7 @@ namespace App\Models;
 use Database\Factories\MovieFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Movie extends Model
 {
@@ -26,4 +27,9 @@ class Movie extends Model
         'duration' => 'integer',
         'rating' => 'float',
     ];
+
+    public function director(): BelongsTo
+    {
+        return $this->belongsTo(Director::class);
+    }
 }
