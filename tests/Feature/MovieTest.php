@@ -57,4 +57,13 @@ class MovieTest extends TestCase
             ]);
     }
 
+    public function test_that_get_movies_returns_empty_array_when_there_no_movies_in_the_database()
+    {
+        $response = $this->getJson('/movies');
+
+        $response->assertJsonStructure([
+            'data' => []
+        ]);
+    }
+
 }
